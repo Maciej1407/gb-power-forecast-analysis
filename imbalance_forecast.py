@@ -197,7 +197,7 @@ def plot(df, order_str, output_dir="."):
     except Exception:
         date_str_file = "unknown_date"
 
-    base = f"part1_imbalance_{date_str_file}"
+    base = f"imbalance_{date_str_file}"
     base = os.path.join(output_dir, base)
 
     try:
@@ -431,7 +431,7 @@ def plot_diff(prev_df, new_df, order_str, title_suffix="", output_dir ="."):
         date_str_file = "unknown_date"
 
     time_str_file = new_publish.strftime("%Y%m%dT%H%M%S")
-    base = f"part1_diff_{date_str_file}_{time_str_file}"
+    base = f"imbalance_diff_{date_str_file}_{time_str_file}"
     base = os.path.join(output_dir, base)
 
     try:

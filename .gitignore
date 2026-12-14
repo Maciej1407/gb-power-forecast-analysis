@@ -1,16 +1,15 @@
-
-# Ignore virtual environment
-mvenv/
+# Python
 __pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+mvenv/
+
+# OS
 .DS_Store
 
-# Ignore generated outputs
-*.png
-*.html
+# Generated outputs (example charts live in docs/)
 *.csv
-task_o_t_output.csv
-EOT
-explanation.txt
-to_send/*
-/to_send
-to_send.zip
+*.html
+*.png
+!docs/*.png
