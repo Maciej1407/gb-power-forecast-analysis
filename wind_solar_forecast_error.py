@@ -565,8 +565,8 @@ def print_forecast_error_summary(df, fuel_label="Wind"):
 
     mean_err = diffs.mean()
     mae = diffs.abs().mean()
-    worst_under = diffs.min()
-    worst_over = diffs.max()
+    worst_under = diffs.max()  # actual above forecast
+    worst_over = diffs.min()   # actual below forecast
 
     print(f"{fuel_label} mean error (actual - forecast): {mean_err:.1f} MW")
     print(f"{fuel_label} mean absolute error:           {mae:.1f} MW")
@@ -578,7 +578,7 @@ def print_forecast_error_summary(df, fuel_label="Wind"):
 #   Main runner
 # =========================================================
 
-def run_part2_wind_solar(date, do_plots=True, x_axis="settlementPeriod", output_dir="."):
+def run_wind_solar(date, do_plots=True, x_axis="settlementPeriod", output_dir="."):
     """
     Fetch, align, plot, and summarise wind/solar forecast vs actuals
     for a local (Europe/Berlin) calendar day.
@@ -587,7 +587,7 @@ def run_part2_wind_solar(date, do_plots=True, x_axis="settlementPeriod", output_
       - SP 47–48 from previous UTC settlementDate
       - SP 1–46 from the selected UTC settlementDate
     """
-    print(f"Part 2 – wind & solar forecast vs actuals for local day {date}")
+    print(f"Wind & solar forecast vs actuals for local day {date}")
 
     # Previous day (for SP 47–48) and current day (SP 1–46)
     date_obj = dt.datetime.strptime(date, "%Y-%m-%d")
@@ -650,7 +650,7 @@ def run_part2_wind_solar(date, do_plots=True, x_axis="settlementPeriod", output_
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="BMRS wind & solar forecast vs actuals (Part 2).",
+        description="BMRS wind & solar: day-ahead forecast vs actual generation.",
     )
     parser.add_argument(
         "--date",
@@ -684,7 +684,7 @@ def parse_args():
 def main():
     args = parse_args()
 
-    run_part2_wind_solar(
+    run_wind_solar(
         date=args.date,
         do_plots=args.do_plots,
         x_axis=args.x_axis,
